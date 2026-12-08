@@ -1,10 +1,11 @@
 {
     "name": "Odoo Live Log Viewer",
     "summary": "Watch the current instance's server logs in a separate browser tab",
-    "version": "20.0.1.1.1",
+    "version": "20.0.1.1.2",
     "images": ["static/description/logger.png"],
     "category": "Administration",
     "author": "Ashwin P",
+    "support": "aswinramesh94@gmail.com",
     "license": "LGPL-3",
     "depends": ["base_setup", "web"],
     "data": [

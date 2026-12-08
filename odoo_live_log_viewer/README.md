@@ -1,5 +1,16 @@
 # Odoo Live Log Viewer — Odoo 20
 
+## Support and customization
+
+Developed and maintained by Ashwin P.
+
+For technical assistance, functionality enhancements, or customization requests,
+email [aswinramesh94@gmail.com](mailto:aswinramesh94@gmail.com).
+
+Please include your Odoo version, module version, and a description of your issue
+or requested enhancement. Remove passwords, tokens, and personal data from logs
+before sharing them.
+
 Read the current Odoo instance's server log in another browser tab while using
 the application. Designed for self-hosted Odoo 20 Community and Enterprise.
 This addon depends only on `base_setup` and `web` and uses Python's standard
