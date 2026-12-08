@@ -1,0 +1,40 @@
+<section class="container p-4">
+  <h1>Odoo Live Log Viewer</h1>
+  <p>Free, LGPL-3 server log viewer for self-hosted Odoo 20 Community and Enterprise.</p>
+  <p>Keep Odoo open in one tab and follow its instance logs in another. Search loaded logs, filter by severity, pause updates, wrap lines and download visible entries. No external service or extra Python package is required.</p>
+  <h2>Logger preview</h2>
+  <p>Actual viewer layout with synthetic demonstration installation logs.</p>
+  <img src="logger.png" class="img-fluid w-100" alt="Live log viewer showing sample module installation messages, filters and download controls"/>
+  <h2>1. Configure the server</h2>
+  <p>Use a dedicated Odoo process for exactly one database and a dedicated regular log file readable and writable by the Odoo service user. In the active odoo.conf, replace the values below with your database and server path:</p>
+  <pre>[options]
+db_name = YOUR_DATABASE
+logfile = /var/log/odoo/your-instance.log
+log_level = info
+log_handler = :INFO,odoo.modules.loading:INFO,odoo.modules.module:INFO</pre>
+  <p>Create the log directory with the correct service ownership before restarting Odoo. Preserve any existing required log_handler entries. More restrictive logger overrides may suppress installation messages. Docker paths must exist inside the Odoo container. Console output alone is not supported.</p>
+  <h2>2. Install and authorize a user</h2>
+  <ol>
+    <li>Place odoo_live_log_viewer in an addons_path directory, restart Odoo and update the Apps list in developer mode. Remove the default Apps filter to find this technical addon.</li>
+    <li>Install Odoo Live Log Viewer in the configured database.</li>
+    <li>As a Settings administrator, open Settings → General Settings → Live Instance Logs.</li>
+    <li>Select one active internal user in Live Log Viewer User and save. Only administrators can configure this selection.</li>
+    <li>Reload the selected user's backend tab. Choose Live Logs from the avatar menu. A selected administrator can also use Open Live Logs in Settings.</li>
+    <li>Clear the selection and save to disable access, or select a different user to revoke the previous user's next request.</li>
+  </ol>
+  <h2>3. Watch module installations</h2>
+  <p>Install and configure this viewer first. Open Live Logs before installing or upgrading another module in your original tab. Choose All levels and clear the search field. The viewer cannot show its own first installation before it exists and access has been configured.</p>
+  <p>Installation messages must be written to the configured file at INFO level. During registry rebuilds or when all workers are busy, Odoo may temporarily stop responding. The viewer retries server failures and resumes from its previous cursor when requests succeed. It cannot guarantee uninterrupted streaming while the server is blocked or stopped.</p>
+  <h2>Display and access rules</h2>
+  <ul>
+    <li>Only the saved selected user can read logs, including through direct URLs. Administrators have no automatic viewing bypass.</li>
+    <li>The viewer hides its own Werkzeug HTTP access entries, including /live_log_viewer/read, from the display and visible download. The physical file remains unchanged; application errors mentioning the URL remain visible.</li>
+    <li>Initial history is at most 200 lines from the last 128 KiB. Incremental reads are bounded and the browser retains at most 3,000 completed lines. Search and download cover loaded visible entries only.</li>
+    <li>Logs belong to the whole instance, including other users, companies and background jobs. They may contain sensitive information. Authorize a trusted user and use a dedicated file without historical tenant logs.</li>
+    <li>Multi-database processes, Odoo Online, remote logs, console-only logging and symlink log files are not supported. No SSH or Docker socket is used.</li>
+    <li>Clear screen clears only this browser tab. Rotation resets the displayed history; rotated archives are not read.</li>
+  </ul>
+  <h2>Troubleshooting</h2>
+  <p><strong>No entries:</strong> confirm the active configuration and file permissions, inspect the file on the server, use INFO logging, and check filters. INFO does not log every business operation.</p>
+  <p><strong>Access denied:</strong> check the saved user, internal/active status and login session. Reload after saving. <strong>Configuration error:</strong> db_name must contain exactly the current database and logfile must be set. <strong>Reconnecting:</strong> wait for installation or service recovery; inspect server availability if it persists.</p>
+</section>

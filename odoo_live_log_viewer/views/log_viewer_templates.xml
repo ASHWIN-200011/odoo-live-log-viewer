@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="viewer_page" name="Live Instance Logs">
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Live Instance Logs</title>
+                <t t-call-assets="odoo_live_log_viewer.assets_viewer"/>
+            </head>
+            <body class="llv-page">
+                <main id="live-log-viewer" t-att-data-database="database_name">
+                    <header class="llv-header">
+                        <div class="llv-heading">
+                            <span class="llv-mark" aria-hidden="true">&gt;_</span>
+                            <div>
+                                <p class="llv-eyebrow">ODOO INSTANCE</p>
+                                <h1>Live Logs</h1>
+                                <p class="llv-database">Database: <strong t-out="database_name"/></p>
+                            </div>
+                        </div>
+                        <div class="llv-status" role="status" aria-live="polite">
+                            <span id="llv-status-dot" class="llv-dot"/>
+                            <span id="llv-status">Connecting</span>
+                        </div>
+                    </header>
+                    <section class="llv-toolbar" aria-label="Log controls">
+                        <div class="llv-controls">
+                            <button id="llv-pause" type="button" class="llv-button llv-button-primary">Pause</button>
+                            <button id="llv-clear" type="button" class="llv-button">Clear screen</button>
+                            <button id="llv-download" type="button" class="llv-button">Download visible</button>
+                        </div>
+                        <div class="llv-filters">
+                            <label class="llv-field">Level
+                                <select id="llv-level">
+                                    <option value="ALL">All levels</option>
+                                    <option value="DEBUG">DEBUG</option>
+                                    <option value="INFO">INFO</option>
+                                    <option value="WARNING">WARNING</option>
+                                    <option value="ERROR">ERROR / CRITICAL</option>
+                                </select>
+                            </label>
+                            <label class="llv-field llv-search">Search
+                                <input id="llv-search" type="search" placeholder="Search loaded logs..." autocomplete="off"/>
+                            </label>
+                            <label class="llv-check"><input id="llv-autoscroll" type="checkbox" checked="checked"/> Auto-scroll</label>
+                            <label class="llv-check"><input id="llv-wrap" type="checkbox"/> Wrap lines</label>
+                        </div>
+                    </section>
+                    <div id="llv-message" class="llv-message" role="alert" hidden="hidden"/>
+                    <section id="llv-console" class="llv-console" tabindex="0" aria-label="Instance log output">
+                        <div id="llv-empty" class="llv-empty">Waiting for log entries...</div>
+                        <div id="llv-lines"/>
+                    </section>
+                    <footer class="llv-footer">
+                        <span id="llv-count">0 lines loaded</span>
+                        <span id="llv-updated">Waiting for first update</span>
+                        <span>Refresh: 2 seconds · Maximum: 3,000 loaded lines</span>
+                    </footer>
+                    <p class="llv-note">Logs include other users and background jobs in this instance.
+                        Clear screen only clears this tab. Downloaded logs may contain sensitive information.</p>
+                </main>
+            </body>
+        </html>
+    </template>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_live_logs" model="ir.ui.view">
+        <field name="name">res.config.settings.form.live.logs</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Live Instance Logs" name="live_instance_logs" groups="base.group_system">
+                    <setting id="live_log_viewer_user_setting" string="Live Log Viewer User"
+                             help="Choose the only internal user allowed to read this instance's server logs. Clear the user to disable access.">
+                        <field name="live_log_viewer_user_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="live_log_viewer_can_view" invisible="1"/>
+                        <div class="mt16" invisible="not live_log_viewer_can_view">
+                            <button name="action_open_live_logs" type="object" string="Open Live Logs"
+                                    class="btn btn-primary"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            Save your changes and reload the page. The selected user also gets a
+                            Live Logs shortcut in the user menu. Requires a dedicated log file and
+                            a single database configured in odoo.conf.
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
